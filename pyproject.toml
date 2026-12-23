@@ -1,0 +1,24 @@
+[project]
+name = "dbt-sortimento-varejo"
+version = "0.1.0"
+description = "Vendas de varejo em dbt + DuckDB: carga incremental, venda atrasada, correção e reprocessamento, com prova de que o incremental dá o mesmo resultado da carga completa."
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Matheus Raul" }]
+dependencies = ["dbt-core>=1.10,<2", "dbt-duckdb>=1.10,<2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-xdist>=3", "ruff>=0.9"]
+
+[tool.setuptools]
+py-modules = ["gerar_dados"]
+
+[tool.pytest.ini_options]
+testpaths = ["testes"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

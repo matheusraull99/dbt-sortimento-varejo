@@ -1,0 +1,7 @@
+sortimento:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('BANCO', 'sortimento.duckdb') }}"
+      threads: 4

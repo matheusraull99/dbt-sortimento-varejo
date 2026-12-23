@@ -1,0 +1,33 @@
+name: sortimento
+version: "1.0"
+profile: sortimento
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+vars:
+  pasta_dados: "{{ env_var('PASTA_DADOS', 'dados') }}"
+  # Preencha as duas para reprocessar um intervalo de cargas (backfill).
+  carga_inicio: null
+  carga_fim: null
+  # Janela e corte do modelo de sortimento.
+  dias_analise: 28
+  presenca_minima: 0.7
+
+models:
+  sortimento:
+    bronze:
+      +materialized: view
+    monitoramento:
+      +materialized: view
+
+seeds:
+  sortimento:
+    lojas:
+      +column_types: {loja_id: varchar}
+    produtos:
+      +column_types: {produto_id: varchar}

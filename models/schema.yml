@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: brz_vendas
+    description: Arquivos de venda como chegaram, um por dia de carga.
+  - name: brz_vendas_conferidas
+    description: Vendas com tipo convertido e motivo de rejeição, quando houver.
+  - name: slv_vendas
+    description: Uma linha por venda, na versão válida mais recente.
+    columns:
+      - name: venda_id
+        data_tests: [unique, not_null]
+      - name: dia_venda
+        data_tests: [not_null]
+      - name: loja_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('lojas'), field: loja_id}
+      - name: produto_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('produtos'), field: produto_id}
+  - name: int_dias_afetados
+    description: Dias que o fato recalcula nesta execução.
+  - name: fct_vendas_diarias
+    description: Vendas ativas por dia, loja e produto.
+  - name: mart_buracos_sortimento
+    description: Produto comum nas lojas do mesmo porte e sem venda nesta loja.
+  - name: mon_cargas
+    description: Volume, rejeição e ausência por dia de carga.
+    columns:
+      - name: estado
+        data_tests:
+          - accepted_values:
+              arguments: {values: [ok]}
+              config: {severity: warn}
